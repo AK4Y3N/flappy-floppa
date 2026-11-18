@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dkspenil4lfdf"]
+
+[ext_resource type="Script" uid="uid://dnnbt4x4b1gup" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://cyn6qaxol7enn" path="res://player/Flop.png" id="2_g1dw6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 26.019224
+
+[node name="Player" type="CharacterBody2D" unique_id=143715772]
+script = ExtResource("1_rkbax")
+
+[node name="Flop" type="Sprite2D" parent="." unique_id=1932628247]
+position = Vector2(0, 2.2737368e-13)
+scale = Vector2(-0.14, 0.14)
+texture = ExtResource("2_g1dw6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=971603443]
+shape = SubResource("CircleShape2D_g4v7s")
