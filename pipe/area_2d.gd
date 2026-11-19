@@ -1,0 +1,11 @@
+extends Area2D
+
+@onready var player = get_node("/root/Game/Player")
+
+var speed: int = 200
+
+func _process(delta: float) -> void:
+	position.x -= speed * delta
+
+func _on_body_entered(body: Node2D) -> void:
+	player.can_jump = false
