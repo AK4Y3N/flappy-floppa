@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bpdfgf7tcfglo"]
+
+[ext_resource type="Script" uid="uid://c0ajqhulcbcy6" path="res://game/game.gd" id="1_h7iqs"]
+[ext_resource type="PackedScene" uid="uid://dkspenil4lfdf" path="res://player/player.tscn" id="2_h7iqs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[sub_resource type="Curve2D" id="Curve2D_vasa2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1401, 128, 0, 0, 0, 0, 1399, 544)
+}
+point_count = 2
+
+[node name="Game" type="Node2D" unique_id=1126607391]
+script = ExtResource("1_h7iqs")
+
+[node name="Player" parent="." unique_id=143715772 instance=ExtResource("2_h7iqs")]
+position = Vector2(482, 325)
+
+[node name="pipeslayer" type="Area2D" parent="." unique_id=1443993901]
+position = Vector2(-222, 325)
+scale = Vector2(1, 31.36)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pipeslayer" unique_id=681704997]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="Path2D" type="Path2D" parent="." unique_id=598034899]
+curve = SubResource("Curve2D_vasa2")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1341433173]
+unique_name_in_owner = true
+position = Vector2(1401, 128)
+rotation = 1.575604
+
+[node name="Timer" type="Timer" parent="." unique_id=476381924]
+wait_time = 2.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -9,3 +9,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	player.can_jump = false
+
+
+func _on_pipeslayer_area_entered(area: Area2D) -> void:
+	queue_free()
