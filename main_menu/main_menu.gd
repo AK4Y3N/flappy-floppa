@@ -1,7 +1,7 @@
 extends Node2D
 
 var can_shrink: bool = true
-
+var shrink_speed: int = 3
 
 
 func _on_play_pressed() -> void:
@@ -13,6 +13,10 @@ func _on_exit_pressed() -> void:
 	
 	
 func _physics_process(delta: float) -> void:
+	floppa_dancing(delta)
+
+func floppa_dancing(delta):
+	%Flop.rotation += 1 * delta
 	
 	if %Flop.scale.y >= 0.75:
 		can_shrink = true
@@ -20,6 +24,6 @@ func _physics_process(delta: float) -> void:
 		can_shrink = false
 
 	if can_shrink:
-		%Flop.scale.y -= delta*1
+		%Flop.scale.y -= delta * shrink_speed
 	else:
-		%Flop.scale.y += delta*1
+		%Flop.scale.y += delta * shrink_speed
