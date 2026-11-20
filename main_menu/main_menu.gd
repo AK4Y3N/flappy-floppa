@@ -1,5 +1,8 @@
 extends Node2D
 
+var can_shrink: bool = true
+
+
 
 func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://game/game.tscn")
@@ -11,7 +14,12 @@ func _on_exit_pressed() -> void:
 	
 func _physics_process(delta: float) -> void:
 	
-	if %Flop.scale.y <= 0.75 && %Flop.scale.y>= 0.25:
+	if %Flop.scale.y >= 0.75:
+		can_shrink = true
+	elif %Flop.scale.y <= 0.25:
+		can_shrink = false
+
+	if can_shrink:
 		%Flop.scale.y -= delta*1
 	else:
 		%Flop.scale.y += delta*1
