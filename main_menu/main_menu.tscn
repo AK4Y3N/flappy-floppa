@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ctjxl4fhv524v" path="res://main_menu/main_menu.gd" id="1_oa53l"]
 [ext_resource type="Texture2D" uid="uid://cyn6qaxol7enn" path="res://player/Flop.png" id="2_d3a7t"]
+[ext_resource type="VideoStream" uid="uid://raax0obnnkvj" path="res://main_menu/dancing_kid.ogv" id="3_3shxk"]
+[ext_resource type="VideoStream" uid="uid://bqxgk8365epl8" path="res://threekittens.ogv" id="4_bws42"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
 font_size = 64
@@ -51,6 +53,28 @@ offset_bottom = 456.0
 scale = Vector2(2.2184343, 2.2184343)
 text = "Exit
 "
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2075679810]
+offset_left = 84.0
+offset_top = 39.0
+offset_right = 582.0
+offset_bottom = 409.0
+rotation = 0.31046775
+scale = Vector2(0.40000093, 0.40000093)
+stream = ExtResource("3_3shxk")
+autoplay = true
+loop = true
+
+[node name="VideoStreamPlayer2" type="VideoStreamPlayer" parent="." unique_id=1383063051]
+offset_left = 485.0
+offset_top = 26.0
+offset_right = 983.0
+offset_bottom = 396.0
+rotation = 0.31046775
+scale = Vector2(0.40000093, 0.40000093)
+stream = ExtResource("4_bws42")
+autoplay = true
+loop = true
 
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
