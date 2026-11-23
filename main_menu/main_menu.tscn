@@ -77,7 +77,6 @@ offset_bottom = 2196.0
 rotation = 0.0016547288
 scale = Vector2(0.22321016, 0.22321016)
 stream = ExtResource("5_3f7m4")
-volume_db = -80.0
 autoplay = true
 loop = true
 
@@ -99,6 +98,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(0.16000086, 0.16000086)
 stream = ExtResource("7_t6bnd")
+volume_db = -80.0
 autoplay = true
 loop = true
 
