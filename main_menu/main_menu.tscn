@@ -2,12 +2,32 @@
 
 [ext_resource type="Script" uid="uid://ctjxl4fhv524v" path="res://main_menu/main_menu.gd" id="1_oa53l"]
 [ext_resource type="Texture2D" uid="uid://cyn6qaxol7enn" path="res://player/Flop.png" id="2_d3a7t"]
-[ext_resource type="VideoStream" uid="uid://raax0obnnkvj" path="res://main_menu/dancing_kid.ogv" id="3_3shxk"]
-[ext_resource type="VideoStream" uid="uid://bqxgk8365epl8" path="res://threekittens.ogv" id="4_bws42"]
+[ext_resource type="VideoStream" uid="uid://raax0obnnkvj" path="res://main_menu/films/dancing_kid.ogv" id="3_bws42"]
+[ext_resource type="Shader" uid="uid://cu5s7elhbxssr" path="res://main_menu/remove_green_background.gdshader" id="4_3f7m4"]
+[ext_resource type="VideoStream" uid="uid://bqxgk8365epl8" path="res://main_menu/films/threekittens.ogv" id="5_3f7m4"]
+[ext_resource type="VideoStream" uid="uid://1arvpn416in1" path="res://main_menu/films/catscuba.ogv" id="6_6tl50"]
+[ext_resource type="VideoStream" uid="uid://3unnitp4yp0d" path="res://main_menu/films/twokittens.ogv" id="7_t6bnd"]
+[ext_resource type="StyleBox" uid="uid://cli32plc3wypy" path="res://main_menu/themes/button.tres" id="8_6at21"]
+[ext_resource type="StyleBox" uid="uid://dacfxapjtw7lm" path="res://main_menu/themes/button_hover.tres" id="8_ia84y"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
 font_size = 64
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bws42"]
+shader = ExtResource("4_3f7m4")
+shader_parameter/tolerance = 0.25
+shader_parameter/key_color = Vector3(0, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6tl50"]
+shader = ExtResource("4_3f7m4")
+shader_parameter/tolerance = 0.25
+shader_parameter/key_color = Vector3(0, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t6bnd"]
+shader = ExtResource("4_3f7m4")
+shader_parameter/tolerance = 0.25
+shader_parameter/key_color = Vector3(0, 1, 0)
 
 [node name="MainMenu" type="Node2D" unique_id=699162930]
 script = ExtResource("1_oa53l")
@@ -37,44 +57,73 @@ position = Vector2(813, 383)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_d3a7t")
 
-[node name="Play" type="Button" parent="." unique_id=1628466975]
-offset_left = 75.0
-offset_top = 318.0
-offset_right = 116.0
-offset_bottom = 349.0
-scale = Vector2(2.2184343, 2.2184343)
-text = "Play"
-
-[node name="Exit" type="Button" parent="." unique_id=1577613388]
-offset_left = 75.0
-offset_top = 425.0
-offset_right = 116.0
-offset_bottom = 456.0
-scale = Vector2(2.2184343, 2.2184343)
-text = "Exit
-"
-
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2075679810]
+[node name="DancingKid" type="VideoStreamPlayer" parent="." unique_id=2075679810]
 offset_left = 84.0
 offset_top = 39.0
 offset_right = 582.0
 offset_bottom = 409.0
 rotation = 0.31046775
 scale = Vector2(0.40000093, 0.40000093)
-stream = ExtResource("3_3shxk")
+stream = ExtResource("3_bws42")
 autoplay = true
 loop = true
 
-[node name="VideoStreamPlayer2" type="VideoStreamPlayer" parent="." unique_id=1383063051]
-offset_left = 485.0
-offset_top = 26.0
-offset_right = 983.0
-offset_bottom = 396.0
-rotation = 0.31046775
-scale = Vector2(0.40000093, 0.40000093)
-stream = ExtResource("4_bws42")
+[node name="ThreeKittens" type="VideoStreamPlayer" parent="." unique_id=1383063051]
+material = SubResource("ShaderMaterial_bws42")
+offset_left = 290.00003
+offset_top = 276.0
+offset_right = 1370.0
+offset_bottom = 2196.0
+rotation = 0.0016547288
+scale = Vector2(0.22321016, 0.22321016)
+stream = ExtResource("5_3f7m4")
+volume_db = -80.0
 autoplay = true
 loop = true
+
+[node name="CatScuba" type="VideoStreamPlayer" parent="." unique_id=817049315]
+material = SubResource("ShaderMaterial_6tl50")
+offset_left = 950.0
+offset_top = 2.0
+offset_right = 2030.0
+offset_bottom = 1922.0
+scale = Vector2(0.16000074, 0.16000074)
+stream = ExtResource("6_6tl50")
+volume_db = -80.0
+autoplay = true
+loop = true
+
+[node name="TwoKittens" type="VideoStreamPlayer" parent="." unique_id=339973039]
+material = SubResource("ShaderMaterial_t6bnd")
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.16000086, 0.16000086)
+stream = ExtResource("7_t6bnd")
+autoplay = true
+loop = true
+
+[node name="Play" type="Button" parent="." unique_id=1628466975]
+oversampling_with_scale = 2
+offset_left = 31.0
+offset_top = 276.0
+offset_right = 131.0
+offset_bottom = 306.0
+scale = Vector2(3, 3)
+theme_override_styles/normal = ExtResource("8_6at21")
+theme_override_styles/hover = ExtResource("8_ia84y")
+text = "Play"
+
+[node name="Exit" type="Button" parent="." unique_id=1577613388]
+oversampling_with_scale = 2
+offset_left = 31.0
+offset_top = 390.0
+offset_right = 131.0
+offset_bottom = 420.0
+scale = Vector2(3, 3)
+theme_override_styles/normal = ExtResource("8_6at21")
+theme_override_styles/hover = ExtResource("8_ia84y")
+text = "Exit
+"
 
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
