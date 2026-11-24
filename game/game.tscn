@@ -11,6 +11,9 @@ _data = {
 }
 point_count = 2
 
+[sub_resource type="LabelSettings" id="LabelSettings_vasa2"]
+font_size = 64
+
 [node name="Game" type="Node2D" unique_id=1126607391]
 script = ExtResource("1_h7iqs")
 
@@ -35,5 +38,13 @@ rotation = 1.575604
 [node name="Timer" type="Timer" parent="." unique_id=476381924]
 wait_time = 2.0
 autostart = true
+
+[node name="Score" type="Label" parent="." unique_id=522136752]
+offset_left = 403.0
+offset_top = 19.0
+offset_right = 644.0
+offset_bottom = 107.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_vasa2")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
