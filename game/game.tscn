@@ -39,7 +39,8 @@ rotation = 1.575604
 wait_time = 2.0
 autostart = true
 
-[node name="Score" type="Label" parent="." unique_id=522136752]
+[node name="ScoreLabel" type="Label" parent="." unique_id=522136752]
+z_index = 1
 offset_left = 403.0
 offset_top = 19.0
 offset_right = 644.0

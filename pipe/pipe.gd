@@ -1,7 +1,8 @@
 extends Area2D
 
 @onready var player = get_node("/root/Game/Player")
-@onready var Score = get_node("/root/Game/Score")
+
+signal point_scored(points)
 
 var speed: int = 200
 
@@ -17,4 +18,4 @@ func _on_pipeslayer_area_entered(area: Area2D) -> void:
 
 
 func _on_score_area_body_entered(body: Node2D) -> void:
-	
+	point_scored.emit(1)
