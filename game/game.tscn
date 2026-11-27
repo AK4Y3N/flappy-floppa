@@ -18,7 +18,7 @@ font_size = 64
 script = ExtResource("1_h7iqs")
 
 [node name="Player" parent="." unique_id=143715772 instance=ExtResource("2_h7iqs")]
-position = Vector2(493, 322)
+position = Vector2(504, 315)
 
 [node name="pipeslayer" type="Area2D" parent="." unique_id=1443993901]
 position = Vector2(-222, 325)
