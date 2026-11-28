@@ -17,3 +17,18 @@ func spawn_pipe():
 func add_score(points):
 	score += points
 	$ScoreLabel.text = str("Score: ", score)
+
+
+func _on_death_area_body_entered(body: Node2D) -> void:
+	get_tree().paused = true
+	$DeathScreen.visible = true
+
+
+func _on_main_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://main_menu/main_menu.tscn")
+
+
+func _on_restart_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()

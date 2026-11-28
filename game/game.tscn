@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c0ajqhulcbcy6" path="res://game/game.gd" id="1_h7iqs"]
 [ext_resource type="PackedScene" uid="uid://dkspenil4lfdf" path="res://player/player.tscn" id="2_h7iqs"]
+[ext_resource type="StyleBox" uid="uid://cli32plc3wypy" path="res://main_menu/themes/button.tres" id="3_4fuuu"]
+[ext_resource type="StyleBox" uid="uid://dacfxapjtw7lm" path="res://main_menu/themes/button_hover.tres" id="4_dxrkv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
@@ -13,6 +15,9 @@ point_count = 2
 
 [sub_resource type="LabelSettings" id="LabelSettings_vasa2"]
 font_size = 64
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(1176, 20)
 
 [node name="Game" type="Node2D" unique_id=1126607391]
 script = ExtResource("1_h7iqs")
@@ -41,11 +46,55 @@ autostart = true
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=522136752]
 z_index = 1
-offset_left = 403.0
-offset_top = 19.0
-offset_right = 644.0
-offset_bottom = 107.0
+offset_left = 459.0
+offset_top = 17.0
+offset_right = 700.0
+offset_bottom = 105.0
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_vasa2")
 
+[node name="DeathArea" type="Area2D" parent="." unique_id=2017152464]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathArea" unique_id=1573099572]
+position = Vector2(554, 893)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="DeathScreen" type="CanvasLayer" parent="." unique_id=1741347396]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="DeathScreen" unique_id=1027457732]
+offset_left = -17.81726
+offset_top = -10.0
+offset_right = 1168.8173
+offset_bottom = 656.0
+color = Color(0.17254902, 0.17254902, 0.17254902, 0.7411765)
+
+[node name="MainMenu" type="Button" parent="DeathScreen" unique_id=1847088591]
+process_mode = 2
+oversampling_with_scale = 2
+offset_left = 602.0
+offset_top = 350.0
+offset_right = 962.0
+offset_bottom = 500.0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("3_4fuuu")
+theme_override_styles/hover = ExtResource("4_dxrkv")
+text = "Main menu"
+
+[node name="Restart" type="Button" parent="DeathScreen" unique_id=926091886]
+process_mode = 2
+oversampling_with_scale = 2
+offset_left = 202.0
+offset_top = 350.0
+offset_right = 562.0
+offset_bottom = 500.0
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = ExtResource("3_4fuuu")
+theme_override_styles/hover = ExtResource("4_dxrkv")
+text = "Restart
+"
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]
+[connection signal="pressed" from="DeathScreen/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="DeathScreen/Restart" to="." method="_on_restart_pressed"]
