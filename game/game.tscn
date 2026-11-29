@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dkspenil4lfdf" path="res://player/player.tscn" id="2_h7iqs"]
 [ext_resource type="StyleBox" uid="uid://cli32plc3wypy" path="res://main_menu/themes/button.tres" id="3_4fuuu"]
 [ext_resource type="StyleBox" uid="uid://dacfxapjtw7lm" path="res://main_menu/themes/button_hover.tres" id="4_dxrkv"]
+[ext_resource type="AudioStream" uid="uid://ba55nld481c50" path="res://game/music.mp3" id="5_dxrkv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
@@ -93,6 +94,11 @@ theme_override_styles/normal = ExtResource("3_4fuuu")
 theme_override_styles/hover = ExtResource("4_dxrkv")
 text = "Restart
 "
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1073132905]
+stream = ExtResource("5_dxrkv")
+autoplay = true
+parameters/looping = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]

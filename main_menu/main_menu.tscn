@@ -9,6 +9,7 @@
 [ext_resource type="VideoStream" uid="uid://3unnitp4yp0d" path="res://main_menu/films/twokittens.ogv" id="7_t6bnd"]
 [ext_resource type="StyleBox" uid="uid://cli32plc3wypy" path="res://main_menu/themes/button.tres" id="8_6at21"]
 [ext_resource type="StyleBox" uid="uid://dacfxapjtw7lm" path="res://main_menu/themes/button_hover.tres" id="8_ia84y"]
+[ext_resource type="AudioStream" uid="uid://258f0ak5la2q" path="res://main_menu/pop.wav" id="10_og6xe"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
 font_size = 64
@@ -125,5 +126,11 @@ theme_override_styles/hover = ExtResource("8_ia84y")
 text = "Exit
 "
 
+[node name="PlayAudio" type="AudioStreamPlayer" parent="." unique_id=853930933]
+unique_name_in_owner = true
+stream = ExtResource("10_og6xe")
+
+[connection signal="mouse_entered" from="Play" to="." method="_on_play_mouse_entered"]
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="mouse_entered" from="Exit" to="." method="_on_exit_mouse_entered"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]

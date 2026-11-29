@@ -7,7 +7,6 @@ var shrink_speed: int = 3
 func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file("res://game/game.tscn")
 
-
 func _on_exit_pressed() -> void:
 	get_tree().quit()
 	
@@ -27,3 +26,11 @@ func floppa_dancing(delta):
 		%Flop.scale.y -= delta * shrink_speed
 	else:
 		%Flop.scale.y += delta * shrink_speed
+
+
+func _on_play_mouse_entered() -> void:
+	%PlayAudio.play()
+
+
+func _on_exit_mouse_entered() -> void:
+	%PlayAudio.play()
