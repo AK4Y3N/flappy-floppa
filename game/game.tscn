@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://cli32plc3wypy" path="res://main_menu/themes/button.tres" id="3_4fuuu"]
 [ext_resource type="StyleBox" uid="uid://dacfxapjtw7lm" path="res://main_menu/themes/button_hover.tres" id="4_dxrkv"]
 [ext_resource type="AudioStream" uid="uid://ba55nld481c50" path="res://game/music.mp3" id="5_dxrkv"]
+[ext_resource type="AudioStream" uid="uid://c1cljbo6txgua" path="res://player/you_died.wav" id="6_dakft"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 
@@ -18,7 +19,7 @@ point_count = 2
 font_size = 64
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(1176, 20)
+size = Vector2(1176, 21)
 
 [node name="Game" type="Node2D" unique_id=1126607391]
 script = ExtResource("1_h7iqs")
@@ -55,9 +56,14 @@ text = "Score: 0"
 label_settings = SubResource("LabelSettings_vasa2")
 
 [node name="DeathArea" type="Area2D" parent="." unique_id=2017152464]
+unique_name_in_owner = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathArea" unique_id=1573099572]
-position = Vector2(554, 893)
+[node name="TopCollisionShape" type="CollisionShape2D" parent="DeathArea" unique_id=1573099572]
+position = Vector2(562, 659)
+shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="BotColisionShape" type="CollisionShape2D" parent="DeathArea" unique_id=287180757]
+position = Vector2(564, -13)
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="DeathScreen" type="CanvasLayer" parent="." unique_id=1741347396]
@@ -96,11 +102,17 @@ text = "Restart
 "
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1073132905]
+unique_name_in_owner = true
 stream = ExtResource("5_dxrkv")
 autoplay = true
 parameters/looping = true
+
+[node name="PlayDeath" type="AudioStreamPlayer" parent="." unique_id=385644824]
+unique_name_in_owner = true
+stream = ExtResource("6_dakft")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]
 [connection signal="pressed" from="DeathScreen/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="DeathScreen/Restart" to="." method="_on_restart_pressed"]
+[connection signal="finished" from="PlayDeath" to="." method="_on_play_death_finished"]
