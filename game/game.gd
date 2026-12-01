@@ -23,6 +23,14 @@ func add_score(points):
 	
 	score += points
 	$ScoreLabel.text = str("Score: ", score)
+func save():
+	var save_data = {
+		"best_score": score
+	}
+	
+	var file = FileAccess.open("user://save/save.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(save_data))
+	file.close()
 
 
 func _on_main_menu_pressed() -> void:
@@ -44,5 +52,7 @@ func player_died():
 func _on_death_area_body_entered(body: Node2D) -> void:
 	player_died()
 func _on_play_death_finished() -> void:
+
+
 	get_tree().paused = true
 	$DeathScreen.visible = true
