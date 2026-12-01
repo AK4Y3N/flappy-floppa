@@ -15,11 +15,11 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="LabelSettings" id="LabelSettings_vasa2"]
-font_size = 64
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(1176, 21)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vasa2"]
+font_size = 64
 
 [node name="Game" type="Node2D" unique_id=1126607391]
 script = ExtResource("1_h7iqs")
@@ -45,15 +45,6 @@ rotation = 1.575604
 [node name="Timer" type="Timer" parent="." unique_id=476381924]
 wait_time = 2.0
 autostart = true
-
-[node name="ScoreLabel" type="Label" parent="." unique_id=522136752]
-z_index = 1
-offset_left = 459.0
-offset_top = 17.0
-offset_right = 700.0
-offset_bottom = 105.0
-text = "Score: 0"
-label_settings = SubResource("LabelSettings_vasa2")
 
 [node name="DeathArea" type="Area2D" parent="." unique_id=2017152464]
 unique_name_in_owner = true
@@ -100,6 +91,27 @@ theme_override_styles/normal = ExtResource("3_4fuuu")
 theme_override_styles/hover = ExtResource("4_dxrkv")
 text = "Restart
 "
+
+[node name="BestScoreLabel" type="Label" parent="DeathScreen" unique_id=58214470]
+unique_name_in_owner = true
+visible = false
+offset_left = 409.0
+offset_top = 111.0
+offset_right = 763.0
+offset_bottom = 199.0
+text = "Best score: "
+label_settings = SubResource("LabelSettings_vasa2")
+
+[node name="Score" type="CanvasLayer" parent="." unique_id=1728796112]
+
+[node name="ScoreLabel" type="Label" parent="Score" unique_id=522136752]
+z_index = 1
+offset_left = 459.0
+offset_top = 17.0
+offset_right = 700.0
+offset_bottom = 105.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_vasa2")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1073132905]
 unique_name_in_owner = true
