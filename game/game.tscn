@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://cli32plc3wypy" path="res://main_menu/themes/button.tres" id="3_4fuuu"]
 [ext_resource type="StyleBox" uid="uid://dacfxapjtw7lm" path="res://main_menu/themes/button_hover.tres" id="4_dxrkv"]
 [ext_resource type="AudioStream" uid="uid://ba55nld481c50" path="res://game/music.mp3" id="5_dxrkv"]
+[ext_resource type="AudioStream" uid="uid://258f0ak5la2q" path="res://main_menu/pop.wav" id="5_u5opy"]
 [ext_resource type="AudioStream" uid="uid://c1cljbo6txgua" path="res://player/you_died.wav" id="6_dakft"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -102,9 +103,14 @@ offset_bottom = 199.0
 text = "Best score: "
 label_settings = SubResource("LabelSettings_vasa2")
 
+[node name="PlayAudio" type="AudioStreamPlayer" parent="DeathScreen" unique_id=678662140]
+unique_name_in_owner = true
+stream = ExtResource("5_u5opy")
+
 [node name="Score" type="CanvasLayer" parent="." unique_id=1728796112]
 
 [node name="ScoreLabel" type="Label" parent="Score" unique_id=522136752]
+unique_name_in_owner = true
 z_index = 1
 offset_left = 459.0
 offset_top = 17.0
@@ -125,6 +131,8 @@ stream = ExtResource("6_dakft")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="DeathArea" to="." method="_on_death_area_body_entered"]
+[connection signal="mouse_entered" from="DeathScreen/MainMenu" to="." method="_on_main_menu_mouse_entered"]
 [connection signal="pressed" from="DeathScreen/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="mouse_entered" from="DeathScreen/Restart" to="." method="_on_restart_mouse_entered"]
 [connection signal="pressed" from="DeathScreen/Restart" to="." method="_on_restart_pressed"]
 [connection signal="finished" from="PlayDeath" to="." method="_on_play_death_finished"]

@@ -27,7 +27,7 @@ func add_score(points):
 		return
 	
 	score += points
-	$ScoreLabel.text = str("Score: ", score)
+	%ScoreLabel.text = str("Score: ", score)
 func save():
 	var save_data = {
 		"best_score": score
@@ -64,8 +64,6 @@ func player_died():
 	$Music.stop()
 	player.can_jump = false
 	%PlayDeath.play()
-
-
 func _on_death_area_body_entered(body: Node2D) -> void:
 	player_died()
 func _on_play_death_finished() -> void:
@@ -78,3 +76,9 @@ func _on_play_death_finished() -> void:
 		%BestScoreLabel.visible = true
 	get_tree().paused = true
 	$DeathScreen.visible = true
+
+
+func _on_main_menu_mouse_entered() -> void:
+	%PlayAudio.play()
+func _on_restart_mouse_entered() -> void:
+	%PlayAudio.play()
