@@ -34,3 +34,7 @@ func _on_play_mouse_entered() -> void:
 
 func _on_exit_mouse_entered() -> void:
 	%PlayAudio.play()
+
+
+func _on_skins_pressed() -> void:
+	get_tree().change_scene_to_file("res://main_menu/skin/skins.tscn")
