@@ -1,3 +1,31 @@
 [gd_scene format=3 uid="uid://c4uu1d83t2i3o"]
 
+[ext_resource type="Script" uid="uid://djjqyl34br3fu" path="res://main_menu/skin/skins.gd" id="1_eknuf"]
+[ext_resource type="Texture2D" uid="uid://d0nw7m7ot83ks" path="res://icon.svg" id="1_k3reo"]
+[ext_resource type="AudioStream" uid="uid://258f0ak5la2q" path="res://main_menu/menu/pop.wav" id="3_hcote"]
+
 [node name="Skins" type="Node2D" unique_id=314708182]
+script = ExtResource("1_eknuf")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=536054760]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=734140117]
+offset_left = -21.0
+offset_top = -19.0
+offset_right = 1165.0
+offset_bottom = 662.0
+
+[node name="BackButton" type="Button" parent="." unique_id=391947763]
+offset_left = 23.0
+offset_top = 9.0
+offset_right = 159.0
+offset_bottom = 145.0
+icon = ExtResource("1_k3reo")
+
+[node name="PlayAudio" type="AudioStreamPlayer" parent="." unique_id=492495919]
+unique_name_in_owner = true
+stream = ExtResource("3_hcote")
+
+[connection signal="mouse_entered" from="BackButton" to="." method="_on_back_button_mouse_entered"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
